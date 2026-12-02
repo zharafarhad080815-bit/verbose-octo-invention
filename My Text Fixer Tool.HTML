@@ -1,0 +1,130 @@
+<!--In this assignment, you will build a Text Fixer Tool webpage. You will check data types, convert values, replace words in a sentence, and safely handle an error using JavaScript.-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Text Fixer Tool</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Internal CSS */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff; /* Light background color */
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        h1 {
+            font-size: 3em; /* Large heading */
+            text-align: center;
+            margin-top: 20px;
+        }
+        .card {
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .btn {
+            display: block;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Text Fixer Tool</h1>
+    <div class="card">
+        <h2>Check Data Types</h2>
+        <button class="btn btn-primary" onclick="checkDataTypes()">Check Types</button>
+        <div id="dataTypesOutput"></div>
+    </div>
+
+    <div class="card">
+        <h2>Convert Values</h2>
+        <input type="text" id="valueInput" placeholder="Enter a value">
+        <button class="btn btn-primary" onclick="convertValue()">Convert</button>
+        <div id="conversionOutput"></div>
+    </div>
+
+    <div class="card">
+        <h2>Replace Words in a Sentence</h2>
+        <input type="text" id="sentenceInput" placeholder="Enter a sentence">
+        <input type="text" id="searchWord" placeholder="Word to search">
+        <input type="text" id="replaceWord" placeholder="Word to replace with">
+        <button class="btn btn-primary" onclick="replaceWords()">Replace Words</button>
+        <div id="replaceOutput"></div>
+    </div>
+
+    <div class="card">
+        <h2>Safe Division</h2>
+        <input type="text" id="divideInput" placeholder="Enter a number to divide 100 by">
+        <button class="btn btn-primary" onclick="safeDivide()">Divide</button>
+        <div id="divisionOutput"></div>
+    </div>
+<script>
+        function checkDataTypes() {
+            const number = 42;
+            const string = "Hello, World!";
+            const boolean = true;
+            const object = { key: "value" };
+            const array = [1, 2, 3];
+            const nullValue = null;
+            const undefinedValue = undefined;
+
+            const output = `
+                Number: ${typeof number}<br>
+                String: ${typeof string}<br>
+                Boolean: ${typeof boolean}<br>
+                Object: ${typeof object}<br>
+                Array: ${Array.isArray(array) ? 'array' : typeof array}<br>
+                Null: ${nullValue === null ? 'null' : typeof nullValue}<br>
+                Undefined: ${typeof undefinedValue}
+            `;
+            document.getElementById("dataTypesOutput").innerHTML = output;
+        }
+
+        function convertValue() {
+            const inputValue = document.getElementById("valueInput").value;
+            let convertedValue;
+
+            if (!isNaN(inputValue)) {
+                convertedValue = `Converted to Number: ${Number(inputValue)}`;
+            } else {
+                convertedValue = `Converted to String: "${String(inputValue)}"`;
+            }
+
+            document.getElementById("conversionOutput").innerHTML = convertedValue;
+        }
+
+        function replaceWords() {
+            const sentence = document.getElementById("sentenceInput").value;
+            const searchWord = document.getElementById("searchWord").value;
+            const replaceWord = document.getElementById("replaceWord").value;
+
+            if (sentence && searchWord && replaceWord) {
+                const newSentence = sentence.replace(new RegExp(searchWord, 'g'), replaceWord);
+                document.getElementById("replaceOutput").innerHTML = `New Sentence: "${newSentence}"`;
+            } else {
+                document.getElementById("replaceOutput").innerHTML = "Please fill in all fields.";
+            }
+        }
+
+        function safeDivide() {
+            const divisorInput = document.getElementById("divideInput").value;
+            let result;
+
+            try {
+                const divisor = Number(divisorInput);
+                if (isNaN(divisor)) throw new Error("Not a number");
+                if (divisor === 0) throw new Error("Cannot divide by zero");
+                
+                result = `Result of 100 divided by ${divisor}: ${100 / divisor}`;
+            } catch (error) {
+                result = `Error: ${error.message}`;
+            }
+            document.getElementById("divisionOutput").innerHTML = result;
+        }
+    </script>
+  </body>
+</html>
